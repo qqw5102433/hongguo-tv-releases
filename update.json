@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "variant": "standard",
+  "package_name": "rocks.aston.hongguotv",
+  "version_code": 187,
+  "version_name": "0.2.188",
+  "min_sdk": 23,
+  "size": 25725880,
+  "sha256": "3bb2cd2e06e915cb0bc3f7fad87c714832fb4123315f572060e497f2f8de9d65",
+  "download_url": "https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.2.188/hongguo-tv-0.2.188.apk",
+  "release_notes": "# 红果短剧 v0.2.188\n\n## 上游修复\n\n- 修复部分剧集仅首集可播、后续选集及历史续播失败的问题，恢复完整分集目录。\n- 恢复播放器中的点赞、收藏和评论统计；Android、桌面及 webOS 同步修复。\n- 修复 Windows 最大化窗口退出全屏后，底部播放按钮和侧栏内容被裁切的问题。\n- 修复 Windows 主程序异常结束后核心进程残留的问题。\n\n## 本仓库改动\n\n- 首次使用官方密钥签名（RSA 4096 / SHA256withRSA，有效期 100 年），此后所有版本可互相覆盖升级。\n- release 启用 R8 与资源裁剪：主 DEX 9.22 MB → 1.20 MB，整包 32.0 MB → 29.0 MB。\n- 预约模块独立成 `extensions/reservation-module`，含快照 API 与前端模块。\n- 移除侧栏“应用”入口及整套应用推荐下载功能，减小体积与运行负担。\n- 打赏页换用新的固定 20 元收款码，并适配 Android 5 旧 WebView 的小屏高度。\n- Android 5 兼容版新增 32 位 x86 核心，可直接安装到 x86 电视与模拟器镜像。\n- 播放按设备解码能力自动降档：无 HEVC 硬解时优先 AVC，并限制到 360p 保证满帧。\n- 更新检查与下载地址切换到 `qqw5102433/hongguo-tv-releases`。\n\n## 两个版本\n\n| 版本 | 文件 | 包名 | minSdk |\n|---|---|---|---|\n| 正式版 | `hongguo-tv-0.2.188.apk` | `rocks.aston.hongguotv` | 23 |\n| 兼容版 | `hongguo-tv-android5-0.2.188.apk` | `rocks.aston.hongguotv.android5test` | 21 |\n\n## 升级说明\n\n- 与上游官方包（不同签名）不能互相覆盖，从上游版本切换需卸载重装。\n- 兼容版沿用 `.android5test` 包名，老用户可原地升级。\n\n## 校验\n\n见 `SHA256SUMS.txt`；两个包签名证书 SHA256 均为\n`B6:C7:0E:0E:BE:56:20:93:16:32:12:8B:A4:4F:5D:E0:58:43:3F:AE:AB:14:CC:4C:3C:B1:EF:4E:38:9E:B6:A6`。\n\n## 验证范围\n\n- 已测：雷电 Android 9 模拟器安装、冷启动、首页渲染。\n- 未测：Android 5/7/11/13 真机、播放起播耗时、长时间稳定性。",
+  "published_at": "2026-12-09T03:59:25.776175+00:00"
+}
