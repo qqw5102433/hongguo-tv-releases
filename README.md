@@ -1,0 +1,84 @@
+# hongguo-tv-releases
+
+红果短剧 TV **原生重构版**的发布产物仓库：APK 安装包、更新清单（manifest）与校验文件。
+
+- 源码仓库（主分支 = 高配版）：<https://github.com/qqw5102433/hongguo-tv-perf>
+- 完整开发文档：源码仓库内 `DEVELOPMENT.md`
+
+## 版本通道
+
+| 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
+|---|---|---|---|---|---|
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.0** |
+| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | `compat/update.json` | 预留位置（后续分支发布） |
+
+两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID` 读取对应清单，不会串包。
+
+## 下载
+
+最新版见仓库右侧 Releases：
+
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.0/hongguo-tv-high-0.1.0.apk`
+
+安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`）。
+
+### 签名证书
+
+所有正式包由同一官方密钥签名（RSA 4096 / SHA256withRSA / 100 年 / CN=Mr.zheng），用于应用内更新的签名校验，后续版本可原地覆盖升级：
+
+```
+SHA-256: B6:C7:0E:0E:BE:56:20:93:16:32:12:8B:A4:4F:5D:E0:58:43:3F:AE:AB:14:CC:4C:3C:B1:EF:4E:38:9E:B6:A6
+```
+
+> 官方密钥仅保存在源码仓库的 GitHub Actions Secrets 中（`ANDROID_KEYSTORE_BASE64` / `ANDROID_KEYSTORE_PASSWORD` / `ANDROID_KEY_ALIAS` / `ANDROID_KEY_PASSWORD`），不会进入本仓库或源码仓库。
+
+## 目录结构
+
+```
+high/update.json        高配版更新清单（schema 1）
+compat/README.md        兼容版占位说明（compat/update.json 待兼容版发布时添加）
+README.md               本文件
+```
+
+APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传。
+
+## 更新清单协议（schema 1）
+
+应用内「设置 → 版本更新」按以下顺序拉取清单（三路回退，均为 HTTPS 白名单域名）：
+
+1. `https://raw.githubusercontent.com/qqw5102433/hongguo-tv-releases/main/<variant>/update.json`
+2. `https://api.github.com/repos/qqw5102433/hongguo-tv-releases/contents/<variant>/update.json?ref=main`
+3. `https://cdn.jsdelivr.net/gh/qqw5102433/hongguo-tv-releases@main/<variant>/update.json`
+
+字段定义：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `schema` | int | 固定 `1` |
+| `variant` | string | `high` 或 `compat`，必须与当前安装包一致 |
+| `package_name` | string | 必须与当前安装包包名一致 |
+| `version_code` | int | 严格大于当前安装包的 `versionCode` 才提示更新 |
+| `version_name` | string | 展示用版本号，如 `0.1.0` |
+| `min_sdk` | int | 高于设备系统版本时拒绝更新 |
+| `size` | long | APK 字节数，下载后必须完全一致 |
+| `sha256` | string | APK 的 SHA-256（64 位小写 hex） |
+| `download_url` | string | APK 下载地址（必须位于 github.com / raw.githubusercontent.com / objects.githubusercontent.com / release-assets.githubusercontent.com / cdn.jsdelivr.net 且为 HTTPS） |
+| `release_notes` | string | 更新说明（Markdown 文本） |
+| `published_at` | string | ISO 8601 发布时间 |
+
+客户端下载完成后会依次校验：字节数 → SHA-256 → APK 内包名 / versionCode / 签名证书集合与本机已安装应用一致，全部通过才拉起安装（`PackageInstaller`，失败回退系统安装器）。
+
+## 发布新版本（维护者）
+
+1. 在源码仓库更新 `versionCode` / `versionName`，提交并打 tag（如 `v0.1.1`）。
+2. 源码仓库 Actions 运行 `Android High Release`：用官方密钥构建 R8 release、校验签名指纹、产出 `hongguo-tv-high-<ver>.apk` 与 `SHA256SUMS.txt`。
+3. 在本仓库创建对应 Release（tag 与源码仓库一致），上传 APK 与 `SHA256SUMS.txt`。
+4. 更新 `high/update.json`（或 `compat/update.json`）中的 `version_code`、`version_name`、`size`、`sha256`、`download_url`、`release_notes`、`published_at`。
+5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
+
+## 当前版本：v0.1.0（高配版）
+
+- 原生重构首版：Kotlin 单进程 + Compose for TV + Media3，移除原版 Go 进程与 WebView。
+- 桌面与内部 Logo 统一为官方图标；历史首屏快照秒开 + 云端并发刷新；全局模态焦点锁、reduced-motion 适配。
+- 应用内更新链路：三路清单回退 → 下载进度 → SHA-256/签名校验 → 安装器兜底。
+- 详情、播放、追更、预约（待上线 / 已上线 / 系列剧整部）、排行榜、新剧日历、历史、收藏、搜索、登录与设置全部可用。
