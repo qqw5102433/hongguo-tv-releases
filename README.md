@@ -83,3 +83,19 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 - 桌面与内部 Logo 统一为官方图标；历史首屏快照秒开 + 云端并发刷新；全局模态焦点锁、reduced-motion 适配。
 - 应用内更新链路：三路清单回退 → 下载进度 → SHA-256/签名校验 → 安装器兜底。
 - 详情、播放、追更、预约（待上线 / 已上线 / 系列剧整部）、排行榜、新剧日历、历史、收藏、搜索、登录与设置全部可用。
+
+## 播放协议远程配置（protocol/high.json）
+
+高配版客户端启动时会异步读取 `protocol/high.json`（6 小时 TTL，失败静默回退内置默认配置），
+用于在上游播放接口小幅调整（App 画像版本、Medusa 字段、播放端点/请求体形态/优先级）时
+无需发版即可热更新。字段：
+
+| 字段 | 说明 |
+|---|---|
+| `schema` | 固定 `1`，不支持的版本会被客户端拒绝 |
+| `revision` | 配置修订号（仅用于日志/排障） |
+| `medusa_field21` | V5 Medusa 明文 field21（当前 `369`，7.4.7.32 网络值） |
+| `profile` | 官方 App 请求画像：`version_code/version_name/channel/device_type/device_brand/os_version/os_api/host_abi/ua` |
+| `shapes[]` | 播放取源形态及顺序：`id`、`mode`（`vm`/`pre`/`v5p`/`v5`）、HTTPS `url`（仅允许 `*.fqnovel.com` / `*.snssdk.com`）、`device_level` |
+
+安全约束：只接受 HTTPS 白名单域名、限制字段长度/取值范围、最多 12 条形态；解析或校验失败时客户端保留上一份有效配置或内置默认值。
