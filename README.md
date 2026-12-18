@@ -9,7 +9,7 @@
 
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
-| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.0** |
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.1** |
 | 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | `compat/update.json` | 预留位置（后续分支发布） |
 
 两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID` 读取对应清单，不会串包。
@@ -18,7 +18,7 @@
 
 最新版见仓库右侧 Releases：
 
-- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.0/hongguo-tv-high-0.1.0.apk`
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.1/hongguo-tv-high-0.1.1.apk`
 
 安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`）。
 
@@ -76,9 +76,10 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 4. 更新 `high/update.json`（或 `compat/update.json`）中的 `version_code`、`version_name`、`size`、`sha256`、`download_url`、`release_notes`、`published_at`。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：v0.1.0（高配版）
+## 当前版本：v0.1.1（高配版）
 
-- 原生重构首版：Kotlin 单进程 + Compose for TV + Media3，移除原版 Go 进程与 WebView。
+- v0.1.1：播放器按键/焦点与全屏修复、首帧与切集加速、红果榜真实分页触底续页、追更页 4 项修复与手机端 do_action 追更写入、手机端新接口（评论 POST/收藏 info/最近观看/分类 landpage v1/关注频道）、Android 6+ 兼容与 Lint 清零。
+- v0.1.0 原生重构首版：Kotlin 单进程 + Compose for TV + Media3，移除原版 Go 进程与 WebView。
 - 桌面与内部 Logo 统一为官方图标；历史首屏快照秒开 + 云端并发刷新；全局模态焦点锁、reduced-motion 适配。
 - 应用内更新链路：三路清单回退 → 下载进度 → SHA-256/签名校验 → 安装器兜底。
 - 详情、播放、追更、预约（待上线 / 已上线 / 系列剧整部）、排行榜、新剧日历、历史、收藏、搜索、登录与设置全部可用。
