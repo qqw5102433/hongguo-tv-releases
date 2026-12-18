@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "revision": "2026-12-18.1",
+  "medusa_field21": 369,
+  "profile": {
+    "version_code": "74732",
+    "version_name": "7.4.7.32",
+    "channel": "update_64",
+    "device_type": "25053RT47C",
+    "device_brand": "Redmi",
+    "os_version": "16",
+    "os_api": "36",
+    "host_abi": "arm64-v8a",
+    "ua": "com.phoenix.read/74732 (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3; Cronet/TTNetVersion:04657795 2026-01-23 QuicVersion:c67e9834 2025-09-08)"
+  },
+  "shapes": [
+    {
+      "id": "vm",
+      "mode": "vm",
+      "url": "https://reading.snssdk.com/novel/player/video_model/v1/",
+      "device_level": 4
+    },
+    {
+      "id": "pre",
+      "mode": "pre",
+      "url": "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1",
+      "device_level": 4
+    },
+    {
+      "id": "player_b",
+      "mode": "v5p",
+      "url": "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/player/v1",
+      "device_level": 1
+    },
+    {
+      "id": "player_a",
+      "mode": "v5p",
+      "url": "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_model/player/v1",
+      "device_level": 1
+    },
+    {
+      "id": "v5_lq",
+      "mode": "v5",
+      "url": "https://api5-normal-lq.fqnovel.com/novel/player/multi_video_model/v1/",
+      "device_level": 1
+    },
+    {
+      "id": "v5_hl",
+      "mode": "v5",
+      "url": "https://api5-normal-hl.fqnovel.com/novel/player/multi_video_model/v1/",
+      "device_level": 1
+    },
+    {
+      "id": "v5_b",
+      "mode": "v5",
+      "url": "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+      "device_level": 1
+    }
+  ]
+}
