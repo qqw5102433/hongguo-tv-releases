@@ -2,12 +2,12 @@
   "schema": 1,
   "variant": "high",
   "package_name": "rocks.aston.hongguo.native",
-  "version_code": 3,
-  "version_name": "0.1.2",
+  "version_code": 4,
+  "version_name": "0.1.3",
   "min_sdk": 23,
-  "size": 3475844,
-  "sha256": "20e65808861c564ba8825eaae7a47eb254b4ef88a67869cbf9c300d992c71d9f",
-  "download_url": "https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.2/hongguo-tv-high-0.1.2.apk",
-  "release_notes": "# 红果短剧 TV · 原生重构高配版 v0.1.2\n\n> 作者：Mr.Zheng　｜　包名：`rocks.aston.hongguo.native`　｜　minSdk 23　｜　targetSdk 35　｜　versionCode 3\n\n本版基于 v0.1.1 之后的所有修复：恢复在线播放、增强上游接口改版抵抗力，并完成全仓四轮风险修复。\n\n## 下载\n\n| 版本 | 文件 | 包名 | 状态 |\n|---|---|---|---|\n| 高配版（Compose for TV） | `hongguo-tv-high-0.1.2.apk` | `rocks.aston.hongguo.native` | 本版本 |\n\n校验文件：`SHA256SUMS.txt`（与 `high/update.json` 中 `sha256` 一致）。\n\n## 更新内容\n\n- **播放恢复与协议适配**：适配上游 2026-12 播放接口改版（HTTP 200 空包问题）——更新请求画像至 7.4.7.32、Medusa `field21=369`、补齐完整设备信封字段，主协议切到 `reading.snssdk.com/novel/player/video_model/v1/`（`device_level=4`、V5 签名），保留 `preload/v1`、旧 `player/v1`、`multi_video_model/v1` 多形态兜底。\n- **协议远程配置**：App 启动异步读取 `protocol/high.json`（6 小时 TTL + 本地缓存），上游播放接口小幅调整时可直接热更新画像/端点/请求形态，无需发版；配置按 HTTPS 域名白名单与字段范围严格校验。\n- **全仓风险修复（四轮）**：\n  - 主线程 IO 清理：观看统计异步计算回填、二维码与扫码搜索二维码后台解码/生成、局域网搜索服务启停竞态与退出清理。\n  - 媒体缓存：同目标文件精确单飞锁，避免预取/起播/首页并发写 `.part` 与 meta；`cachedMediaFile` 移入 IO；下载体积护栏与 moov 解析上限。\n  - 进度落盘：历史/云同步 outbox 增加内存缓存与防抖合并写，退后台/强杀前强制 flush，降低 2s/5s 写放大。\n  - 稳定性：页面级协程作用域与 Handler 离窗清理、播放页/首页点赞收藏与关注按当前剧/集校验、播完面板与控制条 ticker 离窗停止、详情关闭后异步结果丢弃。\n  - 健壮性：本地存储原子写 + `.bak` 回退 + 16MB 限长、网络响应全局限长、JSON 逐字段容错、流代理分片锁与 Cipher 复用、更新器清单限长。\n- **签名与升级**：沿用官方密钥（CN=Mr.zheng，SHA-256 `B6:C7:0E:0E:BE:56:20:93:16:32:12:8B:A4:4F:5D:E0:58:43:3F:AE:AB:14:CC:4C:3C:B1:EF:4E:38:9E:B6:A6`），v0.1.1 可直接覆盖升级。\n",
-  "published_at": "2026-12-19T11:10:30Z"
+  "size": 3475842,
+  "sha256": "4054e6e1951e1752fbb09a0f6851ae0290c6003e714de6c6abfbc3e89b557438",
+  "download_url": "https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.3/hongguo-tv-high-0.1.3.apk",
+  "release_notes": "# 红果短剧 TV · 原生重构高配版 v0.1.3\n\n> 作者：Mr.Zheng　｜　包名：`rocks.aston.hongguo.native`　｜　minSdk 23　｜　targetSdk 35　｜　versionCode 4\n\n本版在 v0.1.2（播放协议修复 + 协议远程配置）基础上，完成面向低内存/低存储电视的播放器资源、缓存与磁盘治理。\n\n## 下载\n\n| 版本 | 文件 | 包名 | 状态 |\n|---|---|---|---|\n| 高配版（Compose for TV） | `hongguo-tv-high-0.1.3.apk` | `rocks.aston.hongguo.native` | 本版本 |\n\n校验文件：`SHA256SUMS.txt`（与 `high/update.json` 中 `sha256` 一致）。\n\n## 更新内容\n\n- **整集预取可取消**：退出播放页/切集/退后台时后台下载与解密立即中止并删除 `.part`（此前会继续跑完整集）；下载前检查剩余空间（文件大小 + 64MB 保留），下载中每 4MB 复检，空间不足自动跳过整集预取（当前播放仍走流式，不受影响）；「边播边下」不再回退后台整集下载。\n- **磁盘缓存自适应**：媒体缓存上限 = 档位上限 ∩ 剩余空间 12%（最低 32MB）− 其它缓存占用；缓存 TTL 2h→1h；预取单文件上限取 min(1.5GB, 缓存预算)。\n- **流索引及时释放**：系统内存压力时所有档位均裁剪流索引 Job（保留当前播放 + 预取下一集 2 个，避免暂停后恢复 404）；退出播放页/退后台后台线程释放非活跃 Job 与 sidecar；流式内存 prefix 上限 16MB→3MB。\n- **sidecar 治理**：保存/读取统一 8MB 上限、总磁盘 24MB 预算（超限按 mtime 淘汰）、TTL 1h、`.idx.tmp` 启动无条件清理；启动时 `.part/.meta.tmp/.idx.tmp` 孤儿一律立即清除。\n- **MP4 解析边界**：stco/co64、stsz、stsc、senc 计数与 box 长度校验，样本上限 30 万、stsc 10 万、单样本 16MB，防畸形/异常 MP4 大数组分配导致 OOM。\n- **体验与稳定性**：设置页新增「缓存管理」（已用缓存统计 + 一键清理 media/流索引/图片缓存，跳过正在播放与已 pin 文件）；首页 hero 本地整集缓存同样 pin/unpin；媒体 trim 串行化、路径锁引用计数；StreamProxy 分片读取精确分配 + 解密缓冲线程复用降低 GC 抖动；图片缓存按档位与剩余存储收紧（内存 LOW 24/MID 32/HIGH 48MB，磁盘 LOW 64/MID 96/HIGH 128MB 且 ≤ 可用空间 1/16）；诊断包日志启动超 256KB 清理。\n- **延续 v0.1.2**：上游播放协议改版适配（7.4.7.32 画像 / Medusa 369 / 完整设备信封 / `video_model/v1` 主协议 + 多形态兜底）与 `protocol/high.json` 远程协议配置热更新一并包含。\n- **签名与升级**：沿用官方密钥（CN=Mr.zheng，SHA-256 `B6:C7:0E:0E:BE:56:20:93:16:32:12:8B:A4:4F:5D:E0:58:43:3F:AE:AB:14:CC:4C:3C:B1:EF:4E:38:9E:B6:A6`），v0.1.1 / v0.1.2 可直接覆盖升级。\n",
+  "published_at": "2026-12-19T15:49:19Z"
 }
