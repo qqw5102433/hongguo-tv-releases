@@ -9,7 +9,7 @@
 
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
-| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.2** |
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.3** |
 
 应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high`）读取对应清单并校验包名/签名。
 
@@ -17,7 +17,7 @@
 
 最新版见仓库右侧 Releases：
 
-- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.2/hongguo-tv-high-0.1.2.apk`
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.3/hongguo-tv-high-0.1.3.apk`
 
 安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`）。
 
@@ -74,8 +74,9 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 4. 更新 `high/update.json` 中的 `version_code`、`version_name`、`size`、`sha256`、`download_url`、`release_notes`、`published_at`。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：v0.1.2（高配版）
+## 当前版本：v0.1.3（高配版）
 
+- v0.1.3：播放器资源/缓存/磁盘治理——整集预取可取消+空间护栏、缓存预算按剩余空间/档位自适应+TTL 1h、StreamProxy 全档位 trim/退出释放+prefix 3MB、sidecar 8MB/24MB 限容与启动清孤儿、Mp4Cenc 边界校验防 OOM、设置页「缓存管理」统计+一键清理、hero 本地文件 pin、Coil 缓存分档。
 - v0.1.2：恢复在线播放并适配上游播放协议改版（7.4.7.32 画像 / Medusa 369 / 完整设备信封 / `video_model/v1` 主协议 + 多形态兜底）；新增协议远程配置 `protocol/high.json`（6h TTL 热更新）；完成全仓四轮风险修复（主线程 IO 清理、媒体缓存精确单飞、进度防抖合并落盘、页面级协程/Handler 清理、本地存储与网络响应限长、二维码异步解码等）。
 - v0.1.1：播放器按键/焦点与全屏修复、首帧与切集加速、红果榜真实分页触底续页、追更页 4 项修复与手机端 do_action 追更写入、手机端新接口（评论 POST/收藏 info/最近观看/分类 landpage v1/关注频道）、Android 6+ 兼容与 Lint 清零。
 - v0.1.0 原生重构首版：Kotlin 单进程 + Compose for TV + Media3，移除原版 Go 进程与 WebView。
