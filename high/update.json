@@ -2,12 +2,12 @@
   "schema": 1,
   "variant": "high",
   "package_name": "rocks.aston.hongguo.native",
-  "version_code": 2,
-  "version_name": "0.1.1",
+  "version_code": 3,
+  "version_name": "0.1.2",
   "min_sdk": 23,
-  "size": 3459461,
-  "sha256": "28e0743d08967e8f9f495114a841db5a4c88a1fdc67da8011e7c10f93c7ecdee",
-  "download_url": "https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.1/hongguo-tv-high-0.1.1.apk",
-  "release_notes": "# 红果短剧 TV · 原生重构高配版 v0.1.1\n\n> 作者：Mr.Zheng　｜　包名：`rocks.aston.hongguo.native`　｜　minSdk 23　｜　targetSdk 35\n\n本版在 v0.1.0 基础上集中修复体验问题，并接入红果手机端最新接口。\n\n## 下载\n\n| 版本 | 文件 | 包名 | 状态 |\n|---|---|---|---|\n| 高配版（Compose for TV） | `hongguo-tv-high-0.1.1.apk` | `rocks.aston.hongguo.native` | 本版本 |\n| 兼容版（Android 5+） | — | `rocks.aston.hongguo.native.compat` | 预留通道，后续发布 |\n\n校验文件：`SHA256SUMS.txt`（与 `high/update.json` 中 `sha256` 一致）。\n\n## 更新内容\n\n- **播放器按键与焦点**：落地最新遥控器按键逻辑表——控件隐藏时 OK/菜单键唤出控件并暂停、焦点落到「播放/暂停」；控件可见时 OK 仅作焦点确认；新增音量/静音/数字键选集与媒体键处理；修复首页与播放页全屏进出、返回分层、侧栏与播放器焦点往返；修复竖屏视频全屏溢出（恒为 FIT）；修复退出全屏切侧栏再切回播放器点全屏无反应及按左键崩溃。\n- **播放流畅度**：首帧与切集加速——已知集数时详情异步并行、卡片直接使用本机续播点/首集起播、首页 hero 源解析与详情并行、ExoPlayer 短缓冲策略、StreamProxy 索引异步落盘；详情/分季/互动后台回填。\n- **首页**：适配顶部 6 个频道 Tab（「换一批」不再被裁切）；Hero 全屏/焦点行为修复。\n- **榜单**：红果榜下推荐/热播/臻果/预约/新剧/热搜/追更榜修复“只有首屏十来条”——触底加载改为按列表可视位置触发（遥控器方向键、滚轮、触摸滑动均可续页）；左列榜单按右键可直接进入榜单行；榜尾按键焦点不再跳到侧栏；修复重进排行榜/切榜卡「加载中」死锁；榜单分页游标/去重与服务端对齐。\n- **追更页**：追更列表改用手机端真实接口（当前账号 3 条追更与观看进度正常显示）；「更新提醒」先展示本地缓存再后台刷新；进入追更页红点即时消除；「全部标为已读」正常生效并提示；追更/取消追更接入手机端 `do_action`（34/35），管理态取消与恢复实测生效。\n- **手机端新接口**：评论列表改为 POST 只读协议（失败回退旧 GET，弹幕不变）；收藏列表优先 `bookshelf/video/info/v1` 一次返回完整元数据；历史最近观看用 `read_progress/list` 铺底；分类找剧走 `landpage/v1`；首页关注频道 648 卡片解析补充。\n- **兼容与质量**：Android 6+ 字段级兼容修复、Lint 0 error/0 warning、全量单测通过。\n\n## 签名与升级\n\n- 官方签名证书 SHA-256：`B6:C7:0E:0E:BE:56:20:93:16:32:12:8B:A4:4F:5D:E0:58:43:3F:AE:AB:14:CC:4C:3C:B1:EF:4E:38:9E:B6:A6`（RSA 4096 / SHA256withRSA / 100 年 / CN=Mr.zheng）。\n- 与 v0.1.0 同签名，应用内「设置 → 版本更新」可直接下载校验后覆盖安装。\n",
-  "published_at": "2026-12-18T03:17:35Z"
+  "size": 3475844,
+  "sha256": "20e65808861c564ba8825eaae7a47eb254b4ef88a67869cbf9c300d992c71d9f",
+  "download_url": "https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.2/hongguo-tv-high-0.1.2.apk",
+  "release_notes": "# 红果短剧 TV · 原生重构高配版 v0.1.2\n\n> 作者：Mr.Zheng　｜　包名：`rocks.aston.hongguo.native`　｜　minSdk 23　｜　targetSdk 35　｜　versionCode 3\n\n本版基于 v0.1.1 之后的所有修复：恢复在线播放、增强上游接口改版抵抗力，并完成全仓四轮风险修复。\n\n## 下载\n\n| 版本 | 文件 | 包名 | 状态 |\n|---|---|---|---|\n| 高配版（Compose for TV） | `hongguo-tv-high-0.1.2.apk` | `rocks.aston.hongguo.native` | 本版本 |\n\n校验文件：`SHA256SUMS.txt`（与 `high/update.json` 中 `sha256` 一致）。\n\n## 更新内容\n\n- **播放恢复与协议适配**：适配上游 2026-12 播放接口改版（HTTP 200 空包问题）——更新请求画像至 7.4.7.32、Medusa `field21=369`、补齐完整设备信封字段，主协议切到 `reading.snssdk.com/novel/player/video_model/v1/`（`device_level=4`、V5 签名），保留 `preload/v1`、旧 `player/v1`、`multi_video_model/v1` 多形态兜底。\n- **协议远程配置**：App 启动异步读取 `protocol/high.json`（6 小时 TTL + 本地缓存），上游播放接口小幅调整时可直接热更新画像/端点/请求形态，无需发版；配置按 HTTPS 域名白名单与字段范围严格校验。\n- **全仓风险修复（四轮）**：\n  - 主线程 IO 清理：观看统计异步计算回填、二维码与扫码搜索二维码后台解码/生成、局域网搜索服务启停竞态与退出清理。\n  - 媒体缓存：同目标文件精确单飞锁，避免预取/起播/首页并发写 `.part` 与 meta；`cachedMediaFile` 移入 IO；下载体积护栏与 moov 解析上限。\n  - 进度落盘：历史/云同步 outbox 增加内存缓存与防抖合并写，退后台/强杀前强制 flush，降低 2s/5s 写放大。\n  - 稳定性：页面级协程作用域与 Handler 离窗清理、播放页/首页点赞收藏与关注按当前剧/集校验、播完面板与控制条 ticker 离窗停止、详情关闭后异步结果丢弃。\n  - 健壮性：本地存储原子写 + `.bak` 回退 + 16MB 限长、网络响应全局限长、JSON 逐字段容错、流代理分片锁与 Cipher 复用、更新器清单限长。\n- **签名与升级**：沿用官方密钥（CN=Mr.zheng，SHA-256 `B6:C7:0E:0E:BE:56:20:93:16:32:12:8B:A4:4F:5D:E0:58:43:3F:AE:AB:14:CC:4C:3C:B1:EF:4E:38:9E:B6:A6`），v0.1.1 可直接覆盖升级。\n",
+  "published_at": "2026-12-19T11:10:30Z"
 }
