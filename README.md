@@ -9,8 +9,8 @@
 
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
-| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.5** |
-| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.5** |
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.6** |
+| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.6** |
 
 两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high` / `compat`）读取对应清单并校验包名/签名，不会串包。
 
@@ -18,8 +18,8 @@
 
 最新版见仓库右侧 Releases：
 
-- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.5/hongguo-tv-high-0.1.5.apk`
-- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.5/hongguo-tv-compat-0.1.5.apk`
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.6/hongguo-tv-high-0.1.6.apk`
+- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.6/hongguo-tv-compat-0.1.6.apk`
 
 安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`、`compat/update.json`）。
 
@@ -87,8 +87,10 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 4. 更新 `compat/update.json`（字段同上）。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：高配版 v0.1.5 / 兼容版 v0.1.5
+## 当前版本：高配版 v0.1.6 / 兼容版 v0.1.6
 
+- 兼容版 v0.1.6：弹幕加载对齐原版 30 秒窗口滚动节奏——每 30s 一窗（进入新窗口请求当前窗+预取下一窗，start=窗口起点、duration=视频真实总时长未知600s，按 [start,start+30s) 过滤，片尾外窗口不发请求）；切窗只替换待发队列（≤90 条）保留正在飞行弹幕、不重置进度/节流；页面仅保留当前与下一窗口数据（内存恒定）；修复 10 分钟后无弹幕、密集弹幕前 90 条后段空白、短剧首包发完断档；稳态 500ms 轮询仅一次整数比较，适配康佳等低配电视；与高配版同步 0.1.6。
+- 高配版 v0.1.6：播放页弹幕同步改为 30s 窗口滚动加载（每窗 1 请求+预取下一窗、只留当前/下一窗缓存、真实总时长）；`DanmakuEngine` 切窗不重启/不闪屏（rememberUpdatedState 只换待发队列）、shownKeys 防重复发射、空闲 200ms 低频等待不退出循环；弹幕层空窗口常驻挂载；首页 hero 原已 30s 窗口化保留；与兼容版同步 0.1.6。
 - 兼容版 v0.1.5：修复真机「下载校验失败 Trust anchor（Let's Encrypt 根证书老系统缺失）」「下载/重试下载按钮无法选中（焦点被甩回侧栏）」「清理缓存残留 0.1MB（Coil journal 元数据/索引落盘竞态）」「边播边下播放中/自动下一集卡住（去 If-Range 防 CDN 返 200、分片重试、URL 刷新容忍 ETag 变化、队列 Job pin、启动 8s/卡顿 12s 原位重载看门狗）」；更新包证书读取三路兜底；与高配版同步 0.1.5。
 - 高配版 v0.1.5：修复老系统应用内更新 TLS 信任锚失败（内置 ISRG Root X1 / USERTrust ECC / Sectigo R46 根证书兜底，系统 TrustManager 优先）与 APK 证书读取兜底（signingInfo/apkContentsSigners/signatures）；与兼容版同步 0.1.5。
 - 高配版 v0.1.4：修复电视真机切集卡顿/卡死（R6）——整集解密 1MB 连续批处理消除逐样本随机 I/O 风暴、预取后台线程优先级与空间门槛（可用 <64MB 才跳过、预算下限 96MB、下载保留 32MB）、StreamProxy 索引/换源全步骤可取消、PlayerScreen 切集闭包修复、DanmakuLayer FontMetrics 复用与空重绘门控；与兼容版同步版本号 0.1.4。
