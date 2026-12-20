@@ -9,8 +9,8 @@
 
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
-| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.4** |
-| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.4** |
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.5** |
+| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.5** |
 
 两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high` / `compat`）读取对应清单并校验包名/签名，不会串包。
 
@@ -18,8 +18,8 @@
 
 最新版见仓库右侧 Releases：
 
-- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.4/hongguo-tv-high-0.1.4.apk`
-- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.4/hongguo-tv-compat-0.1.4.apk`
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.5/hongguo-tv-high-0.1.5.apk`
+- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.5/hongguo-tv-compat-0.1.5.apk`
 
 安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`、`compat/update.json`）。
 
@@ -87,8 +87,10 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 4. 更新 `compat/update.json`（字段同上）。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：高配版 v0.1.4 / 兼容版 v0.1.4
+## 当前版本：高配版 v0.1.5 / 兼容版 v0.1.5
 
+- 兼容版 v0.1.5：修复真机「下载校验失败 Trust anchor（Let's Encrypt 根证书老系统缺失）」「下载/重试下载按钮无法选中（焦点被甩回侧栏）」「清理缓存残留 0.1MB（Coil journal 元数据/索引落盘竞态）」「边播边下播放中/自动下一集卡住（去 If-Range 防 CDN 返 200、分片重试、URL 刷新容忍 ETag 变化、队列 Job pin、启动 8s/卡顿 12s 原位重载看门狗）」；更新包证书读取三路兜底；与高配版同步 0.1.5。
+- 高配版 v0.1.5：修复老系统应用内更新 TLS 信任锚失败（内置 ISRG Root X1 / USERTrust ECC / Sectigo R46 根证书兜底，系统 TrustManager 优先）与 APK 证书读取兜底（signingInfo/apkContentsSigners/signatures）；与兼容版同步 0.1.5。
 - 高配版 v0.1.4：修复电视真机切集卡顿/卡死（R6）——整集解密 1MB 连续批处理消除逐样本随机 I/O 风暴、预取后台线程优先级与空间门槛（可用 <64MB 才跳过、预算下限 96MB、下载保留 32MB）、StreamProxy 索引/换源全步骤可取消、PlayerScreen 切集闭包修复、DanmakuLayer FontMetrics 复用与空重绘门控；与兼容版同步版本号 0.1.4。
 - 兼容版 v0.1.4（重发，与高配版同步版本号 0.1.4 / versionCode 5）：含真机弹幕卡顿/掉帧修复（逐帧重绘 + seek 回退唤醒 + 热路径去分配）+ 同步高配 R6（整集预取解密 1MB 批处理消除切集卡顿、预取后台优先级与空间门槛、StreamProxy 可取消）+ 播放页自动下一集不再唤醒控件/整集与边播边存双模式预挂原生队列/未挂队列冷回退与手动上下集原位换源（不重建整页、手动才弹虚影、自动清虚影与旧弹幕）/切集后互动计数与历史上下文刷新。
 - 兼容版 v0.1.3（首个正式版）：View + RecyclerView 实现（Android 5.0+，minSdk 21），功能与高配版逐项对齐（首页 Hero / 找剧与扫码搜索 / 排行榜与雷达 / 新剧与日历 / 历史收藏与专辑 / 追更预约 / 登录设置 / 播放器全链路 / 应用内更新）；多轮 UI、焦点与播放对齐，以及低端老设备全量风险治理（设备分档、StreamProxy 解密缓冲 64KB 分段、JSON 深度上限、存储与响应限长、切后台进度快照）；官方密钥 R8 签名，包名 `rocks.aston.hongguo.native.compat` 可与高配版同机共存。
