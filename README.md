@@ -2,7 +2,7 @@
 
 红果短剧 TV **原生重构版**的发布产物仓库：APK 安装包、更新清单（manifest）与校验文件。
 
-- 源码仓库（主分支 = 高配版）：<https://github.com/qqw5102433/hongguo-tv-perf>
+- 源码仓库（`main` = 高配版，`compat` = 兼容版）：<https://github.com/qqw5102433/hongguo-tv-perf>
 - 完整开发文档：源码仓库内 `DEVELOPMENT.md`
 
 ## 版本通道
@@ -10,16 +10,18 @@
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
 | 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.3** |
+| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.3** |
 
-应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high`）读取对应清单并校验包名/签名。
+两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high` / `compat`）读取对应清单并校验包名/签名，不会串包。
 
 ## 下载
 
 最新版见仓库右侧 Releases：
 
 - 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.3/hongguo-tv-high-0.1.3.apk`
+- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.3/hongguo-tv-compat-0.1.3.apk`
 
-安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`）。
+安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`、`compat/update.json`）。
 
 ### 签名证书
 
@@ -35,6 +37,7 @@ SHA-256: B6:C7:0E:0E:BE:56:20:93:16:32:12:8B:A4:4F:5D:E0:58:43:3F:AE:AB:14:CC:4C
 
 ```
 high/update.json        高配版更新清单（schema 1）
+compat/update.json      兼容版更新清单（schema 1）
 README.md               本文件
 ```
 
@@ -53,7 +56,7 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 | 字段 | 类型 | 说明 |
 |---|---|---|
 | `schema` | int | 固定 `1` |
-| `variant` | string | 固定 `high`，必须与当前安装包一致 |
+| `variant` | string | `high` 或 `compat`，必须与当前安装包一致 |
 | `package_name` | string | 必须与当前安装包包名一致 |
 | `version_code` | int | 严格大于当前安装包的 `versionCode` 才提示更新 |
 | `version_name` | string | 展示用版本号，如 `0.1.0` |
@@ -68,15 +71,26 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 
 ## 发布新版本（维护者）
 
-1. 在源码仓库更新 `versionCode` / `versionName`，提交并打 tag（如 `v0.1.2`）。
-2. 源码仓库 Actions 运行 `Android High Release`：用官方密钥构建 R8 release、校验签名指纹、产出 `hongguo-tv-high-<ver>.apk` 与 `SHA256SUMS.txt`。
+高配版：
+
+1. 在源码仓库 `main` 更新 `versionCode` / `versionName`，提交并打 tag（如 `v0.1.3`）。
+2. 源码仓库 Actions `Android High Release`：用官方密钥构建 R8 release、校验签名指纹、产出 `hongguo-tv-high-<ver>.apk` 与 `SHA256SUMS.txt`。
 3. 在本仓库创建对应 Release（tag 与源码仓库一致），上传 APK 与 `SHA256SUMS.txt`。
 4. 更新 `high/update.json` 中的 `version_code`、`version_name`、`size`、`sha256`、`download_url`、`release_notes`、`published_at`。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：v0.1.3（高配版）
+兼容版：
 
-- v0.1.3：播放器资源/缓存/磁盘治理——整集预取可取消+空间护栏、缓存预算按剩余空间/档位自适应+TTL 1h、StreamProxy 全档位 trim/退出释放+prefix 3MB、sidecar 8MB/24MB 限容与启动清孤儿、Mp4Cenc 边界校验防 OOM、设置页「缓存管理」统计+一键清理、hero 本地文件 pin、Coil 缓存分档。
+1. 在源码仓库 `compat` 更新 `versionCode` / `versionName`，提交并打 tag（`compat-v<ver>`，如 `compat-v0.1.3`）。
+2. 源码仓库 Actions `Android Compat Release`（`.github/workflows/android-release-compat.yml`）：用官方密钥构建 R8 release、校验签名指纹与包名、产出 `hongguo-tv-compat-<ver>.apk` 与 `SHA256SUMS.txt`。
+3. 在本仓库创建对应 Release（tag 用 `compat-v<ver>`，避免与高配版 `v<ver>` 冲突），上传 APK 与 `SHA256SUMS.txt`。
+4. 更新 `compat/update.json`（字段同上）。
+5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
+
+## 当前版本：高配版 v0.1.3 / 兼容版 v0.1.3
+
+- 兼容版 v0.1.3（首个正式版）：View + RecyclerView 实现（Android 5.0+，minSdk 21），功能与高配版逐项对齐（首页 Hero / 找剧与扫码搜索 / 排行榜与雷达 / 新剧与日历 / 历史收藏与专辑 / 追更预约 / 登录设置 / 播放器全链路 / 应用内更新）；多轮 UI、焦点与播放对齐，以及低端老设备全量风险治理（设备分档、StreamProxy 解密缓冲 64KB 分段、JSON 深度上限、存储与响应限长、切后台进度快照）；官方密钥 R8 签名，包名 `rocks.aston.hongguo.native.compat` 可与高配版同机共存。
+- 高配版 v0.1.3：播放器资源/缓存/磁盘治理——整集预取可取消+空间护栏、缓存预算按剩余空间/档位自适应+TTL 1h、StreamProxy 全档位 trim/退出释放+prefix 3MB、sidecar 8MB/24MB 限容与启动清孤儿、Mp4Cenc 边界校验防 OOM、设置页「缓存管理」统计+一键清理、hero 本地文件 pin、Coil 缓存分档。
 - v0.1.2：恢复在线播放并适配上游播放协议改版（7.4.7.32 画像 / Medusa 369 / 完整设备信封 / `video_model/v1` 主协议 + 多形态兜底）；新增协议远程配置 `protocol/high.json`（6h TTL 热更新）；完成全仓四轮风险修复（主线程 IO 清理、媒体缓存精确单飞、进度防抖合并落盘、页面级协程/Handler 清理、本地存储与网络响应限长、二维码异步解码等）。
 - v0.1.1：播放器按键/焦点与全屏修复、首帧与切集加速、红果榜真实分页触底续页、追更页 4 项修复与手机端 do_action 追更写入、手机端新接口（评论 POST/收藏 info/最近观看/分类 landpage v1/关注频道）、Android 6+ 兼容与 Lint 清零。
 - v0.1.0 原生重构首版：Kotlin 单进程 + Compose for TV + Media3，移除原版 Go 进程与 WebView。
