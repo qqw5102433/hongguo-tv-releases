@@ -9,8 +9,8 @@
 
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
-| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.6** |
-| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.6** |
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.7** |
+| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.7** |
 
 两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high` / `compat`）读取对应清单并校验包名/签名，不会串包。
 
@@ -18,8 +18,8 @@
 
 最新版见仓库右侧 Releases：
 
-- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.6/hongguo-tv-high-0.1.6.apk`
-- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.6/hongguo-tv-compat-0.1.6.apk`
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.7/hongguo-tv-high-0.1.7.apk`
+- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.7/hongguo-tv-compat-0.1.7.apk`
 
 安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`、`compat/update.json`）。
 
@@ -87,7 +87,10 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 4. 更新 `compat/update.json`（字段同上）。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：高配版 v0.1.6 / 兼容版 v0.1.6
+## 当前版本：高配版 v0.1.7 / 兼容版 v0.1.7
+
+- 高配版 v0.1.7：缓存/磁盘/数据加载治理 + 交互提示对齐——边播边写透缓存（512KB 对齐分块/meta v2/播完升级完整 mp4/半成品续播）、下一集头部预取与缓冲健康门控限速补全、三水位媒体预算（低配 256MB/中配 512MB/高配 12GB，受剩余空间 12% 扣减）、S3-FIFO 淘汰默认开、索引二进制 v2、解密 1MB 批处理；DataCache LRU、SWR 先旧值后刷新默认开、repo 单飞、冷启首页快照（≤12部/≤300KB/24h）、推荐流 JsonReader 流式解析默认开（异常回退）、封面键去签名 query+尺寸分桶+预热、Baseline Profile；首页默认焦点落顶部「推荐」、仅头部 TAB 上下切剧、换一批→点赞→收藏→评论→全屏焦点链、合集左键回导航栏；首页/榜单/历史/收藏/找剧/追更 3 分钟返回保活；全屏/弹幕/点赞/收藏/倍速/清晰度提示补齐；音量键交还系统（修复电视媒体音量调不动/无声）；首页 hero 残影修复；与兼容版同步 0.1.7。
+- 兼容版 v0.1.7：与高配同步全部 core 优化；专属修复：海报不显示（Coil load 重载误用）改标准 load+显式 360×480、首页 hero 改 texture_view 修复残影、列表 DiffUtil/stableIds/粗体守卫/安全 RecycledViewPool、榜单/历史/收藏/上新/找剧/追更返回滚动恢复、首页推荐流无限加载对齐高配（首屏预取下一页/池尾续拉/播完自动接播补页/计数带+/换一批 forceRefresh）、冷启首页快照、默认焦点顶部推荐与顺时针焦点链、操作提示补齐、音量键交还系统；与高配版同步 0.1.7。
 
 - 兼容版 v0.1.6：弹幕加载对齐原版 30 秒窗口滚动节奏——每 30s 一窗（进入新窗口请求当前窗+预取下一窗，start=窗口起点、duration=视频真实总时长未知600s，按 [start,start+30s) 过滤，片尾外窗口不发请求）；切窗只替换待发队列（≤90 条）保留正在飞行弹幕、不重置进度/节流；页面仅保留当前与下一窗口数据（内存恒定）；修复 10 分钟后无弹幕、密集弹幕前 90 条后段空白、短剧首包发完断档；稳态 500ms 轮询仅一次整数比较，适配康佳等低配电视；与高配版同步 0.1.6。
 - 高配版 v0.1.6：播放页弹幕同步改为 30s 窗口滚动加载（每窗 1 请求+预取下一窗、只留当前/下一窗缓存、真实总时长）；`DanmakuEngine` 切窗不重启/不闪屏（rememberUpdatedState 只换待发队列）、shownKeys 防重复发射、空闲 200ms 低频等待不退出循环；弹幕层空窗口常驻挂载；首页 hero 原已 30s 窗口化保留；与兼容版同步 0.1.6。
