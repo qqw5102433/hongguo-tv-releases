@@ -9,8 +9,8 @@
 
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
-| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.9** |
-| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.9** |
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.10** |
+| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.10** |
 
 两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high` / `compat`）读取对应清单并校验包名/签名，不会串包。
 
@@ -18,8 +18,8 @@
 
 最新版见仓库右侧 Releases：
 
-- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.9/hongguo-tv-high-0.1.9.apk`
-- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.9/hongguo-tv-compat-0.1.9.apk`
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.10/hongguo-tv-high-0.1.10.apk`
+- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.10/hongguo-tv-compat-0.1.10.apk`
 
 安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`、`compat/update.json`）。
 
@@ -87,8 +87,10 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 4. 更新 `compat/update.json`（字段同上）。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：高配版 v0.1.9 / 兼容版 v0.1.9
+## 当前版本：高配版 v0.1.10 / 兼容版 v0.1.10
 
+- 高配版 v0.1.10（versionCode 11）：0.1.9 的检查更新修复版——检查更新改两阶段竞速（`api.github.com` contents + `raw.githubusercontent.com` 并发优先，jsDelivr 仅兜底；修复 jsDelivr 对 `@main` 分支最长 12h 缓存导致新版本发布后误报「已是最新」）；其余同 0.1.9（弹幕平滑度/独立叠层/异步预渲染、2GB 缓存与 `.part` 预算、更新安装链路加固、返回保活、空源失败）。
+- 兼容版 v0.1.10（versionCode 11）：0.1.9 的检查更新修复版（同上两阶段竞速）+ 0.1.9 全部低配适配修复（Hisi AAC 硬解卡死改软解优先、慢时钟看门狗、UI 密度归一化、首页 TAB 居中、弹幕帧循环停摆修复、撤销自动调音量）。
 - 高配版 v0.1.9（versionCode 10）：弹幕平滑度与性能——关闭 Media3 自动帧率匹配回到 60Hz 合成、播放页弹幕独立 SurfaceView 叠层（净开销 ~17%→~7% 单核、gfxinfo 0 帧）、vsync 对齐 + 平滑 60fps 档/滞回降 30fps + 弹幕带裁剪 Surface、弹幕位图异步预渲染（按预算自适应）、去点赞尾缀/位图按文本复用/关采样过滤/满轨不丢/透明度零重建/LOW 位图预算 5MB（TCL 实测 60.6fps、0 jank、p95 5ms）；媒体缓存上限 2GB、`.part` 半成品计入缓存预算（超预算先清旧 `.part` 再 S3-FIFO）；更新检查三源并发竞速（修复卡「正在检查…」70s+）与安装链路加固（PackageInstaller 回调 Activity 中转/授权返回自动续装/取消复位/分阶段日志）；空播放源失败提示；追更列表滚动 + 找剧浏览态返回保活。
 - 兼容版 v0.1.9（versionCode 10）：低配电视适配修复——Hisi AAC 硬解卡死（部分集 `Inner Buffer OVERFLOW` 不吐帧 → 播放停在 BUFFERING/画面冻/无声/弹幕停）改音频软解优先（按解码器名前缀判定 `OMX.google.`/`OMX.ffmpeg.`/`c2.android.`）；播放页慢时钟看门狗；UI 密度归一化（1080p→2.0，界面/字体/图标放大对齐高配）；首页顶部 TAB 胶囊内容区居中；弹幕帧循环停摆修复；撤销自动调高系统媒体音量（仅静音提示）；同步弹幕平滑度/异步预渲染预算自适应/`.part` 预算/更新三源竞速与安装链路加固。
 - 高配版 v0.1.8（versionCode 9）：对齐官方手机端推荐/弹幕算法 + 弹幕/播放器渲染对标 B 站 + 预取和边播边存提速 + 首页去合集——（下文历史记录保留）。
