@@ -9,8 +9,8 @@
 
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
-| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.8** |
-| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.8** |
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.9** |
+| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.9** |
 
 两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high` / `compat`）读取对应清单并校验包名/签名，不会串包。
 
@@ -18,8 +18,8 @@
 
 最新版见仓库右侧 Releases：
 
-- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.8/hongguo-tv-high-0.1.8.apk`
-- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.8/hongguo-tv-compat-0.1.8.apk`
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.9/hongguo-tv-high-0.1.9.apk`
+- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.9/hongguo-tv-compat-0.1.9.apk`
 
 安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`、`compat/update.json`）。
 
@@ -87,10 +87,14 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 4. 更新 `compat/update.json`（字段同上）。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：高配版 v0.1.8 / 兼容版 v0.1.8
+## 当前版本：高配版 v0.1.9 / 兼容版 v0.1.9
+
+- 高配版 v0.1.9（versionCode 10）：弹幕平滑度与性能——关闭 Media3 自动帧率匹配回到 60Hz 合成、播放页弹幕独立 SurfaceView 叠层（净开销 ~17%→~7% 单核、gfxinfo 0 帧）、vsync 对齐 + 平滑 60fps 档/滞回降 30fps + 弹幕带裁剪 Surface、弹幕位图异步预渲染（按预算自适应）、去点赞尾缀/位图按文本复用/关采样过滤/满轨不丢/透明度零重建/LOW 位图预算 5MB（TCL 实测 60.6fps、0 jank、p95 5ms）；媒体缓存上限 2GB、`.part` 半成品计入缓存预算（超预算先清旧 `.part` 再 S3-FIFO）；更新检查三源并发竞速（修复卡「正在检查…」70s+）与安装链路加固（PackageInstaller 回调 Activity 中转/授权返回自动续装/取消复位/分阶段日志）；空播放源失败提示；追更列表滚动 + 找剧浏览态返回保活。
+- 兼容版 v0.1.9（versionCode 10）：低配电视适配修复——Hisi AAC 硬解卡死（部分集 `Inner Buffer OVERFLOW` 不吐帧 → 播放停在 BUFFERING/画面冻/无声/弹幕停）改音频软解优先（按解码器名前缀判定 `OMX.google.`/`OMX.ffmpeg.`/`c2.android.`）；播放页慢时钟看门狗；UI 密度归一化（1080p→2.0，界面/字体/图标放大对齐高配）；首页顶部 TAB 胶囊内容区居中；弹幕帧循环停摆修复；撤销自动调高系统媒体音量（仅静音提示）；同步弹幕平滑度/异步预渲染预算自适应/`.part` 预算/更新三源竞速与安装链路加固。
+- 高配版 v0.1.8（versionCode 9）：对齐官方手机端推荐/弹幕算法 + 弹幕/播放器渲染对标 B 站 + 预取和边播边存提速 + 首页去合集——（下文历史记录保留）。
 
 - 高配版 v0.1.8：对齐官方手机端推荐/弹幕算法 + 弹幕/播放器渲染对标 B 站 + 预取和边播边存提速 + 首页去合集——推荐流带持久化已曝光过滤（`ExposureStore` 72h + `filter_ids`/`rec_filter_info_list`/`refresh_action_info`/`top_tab_extra`，每次打开/换一批内容都不同）、弹幕按 cursor 翻完 64s 窗口整集拉取 + 热评转弹幕补量（<60 条取热评前 40 条错峰注入）、首页去掉「合集」TAB（关注/漫剧/真人剧/推荐+换一批）、整集预下载波次并行分片（≤4 块 512KB 并行 Range，HIGH 不限速/4 并发、MID 6MB/s/3 并发）、批量播放模型预取（`multi_video_model/player/v1` 预取下下集）、互动/弹幕/评论并行预取、弹幕层 ~30fps 绘制节流（TV 实测弹幕开启 CPU 93%→63% debug）、hero 解码器半释放异常重建 ExoPlayer、诊断面板显示真实解码分辨率、修复空闲补全被提前取消（`prefetchGen` 代际号）；弹幕引擎对标 B 站 DFM（整条预渲染位图 LRU 缓存 3/6/10MB + 档位密度 320/200/150ms + 帧耗时 EMA 自适应降密降帧 + 全屏 10 轨/防追尾校验）；播放器分级缓冲（起播 500/700ms、最大蓄水 30s/16s、重缓冲 1.5s）。
-- 兼容版 v0.1.8：与高配同步全部 core 优化；兼容版专属适配：首页去「合集」胶囊（关注45/漫剧36/真人剧39/推荐16）与曝光过滤、播放页批量模型预取 + 元数据并行预取、弹幕层节流、预取代际号修复。
+- 兼容版 v0.1.8（versionCode 9）：与高配同步全部 core 优化；兼容版专属适配：首页去「合集」胶囊（关注45/漫剧36/真人剧39/推荐16）与曝光过滤、播放页批量模型预取 + 元数据并行预取、弹幕层节流、预取代际号修复。
 
 
 - 高配版 v0.1.7：缓存/磁盘/数据加载治理 + 交互提示对齐——边播边写透缓存（512KB 对齐分块/meta v2/播完升级完整 mp4/半成品续播）、下一集头部预取与缓冲健康门控限速补全、三水位媒体预算（低配 256MB/中配 512MB/高配 12GB，受剩余空间 12% 扣减）、S3-FIFO 淘汰默认开、索引二进制 v2、解密 1MB 批处理；DataCache LRU、SWR 先旧值后刷新默认开、repo 单飞、冷启首页快照（≤12部/≤300KB/24h）、推荐流 JsonReader 流式解析默认开（异常回退）、封面键去签名 query+尺寸分桶+预热、Baseline Profile；首页默认焦点落顶部「推荐」、仅头部 TAB 上下切剧、换一批→点赞→收藏→评论→全屏焦点链、合集左键回导航栏；首页/榜单/历史/收藏/找剧/追更 3 分钟返回保活；全屏/弹幕/点赞/收藏/倍速/清晰度提示补齐；音量键交还系统（修复电视媒体音量调不动/无声）；首页 hero 残影修复；与兼容版同步 0.1.7。
