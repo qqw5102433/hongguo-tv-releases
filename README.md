@@ -9,8 +9,8 @@
 
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
-| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.10** |
-| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.10** |
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.11** |
+| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.11** |
 
 两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high` / `compat`）读取对应清单并校验包名/签名，不会串包。
 
@@ -18,8 +18,8 @@
 
 最新版见仓库右侧 Releases：
 
-- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.10/hongguo-tv-high-0.1.10.apk`
-- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.10/hongguo-tv-compat-0.1.10.apk`
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.11/hongguo-tv-high-0.1.11.apk`
+- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.11/hongguo-tv-compat-0.1.11.apk`
 
 安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`、`compat/update.json`）。
 
@@ -87,8 +87,10 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 4. 更新 `compat/update.json`（字段同上）。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：高配版 v0.1.10 / 兼容版 v0.1.10
+## 当前版本：高配版 v0.1.11 / 兼容版 v0.1.11
 
+- 高配版 v0.1.11（versionCode 12）：更新安装链路加固第二版——release 阶段日志同步 println（logcat `System.out` 可见 status/confirm/start ok|failed/notify）、`PENDING_USER_ACTION` 的 confirm 启动失败与非取消失败在 Android 6.0 及以下不再回退 `content://` 系统安装器（5.1 报 `Unsupported scheme content` 黑屏盖住确认页），改为回报状态复位提示可重试；0.1.10 已含检查更新两阶段竞速（api/raw 优先、CDN 兜底）与 0.1.9 全部内容。
+- 兼容版 v0.1.11（versionCode 12）：同上安装链路加固（兼容版 `CompatUpdateInstallBridge` 同口径）+ 0.1.10/0.1.9 全部内容（Hisi AAC 软解优先、慢时钟看门狗、UI 密度归一化、TAB 居中、帧循环修复、撤销自动调音量、两阶段竞速）。
 - 高配版 v0.1.10（versionCode 11）：0.1.9 的检查更新修复版——检查更新改两阶段竞速（`api.github.com` contents + `raw.githubusercontent.com` 并发优先，jsDelivr 仅兜底；修复 jsDelivr 对 `@main` 分支最长 12h 缓存导致新版本发布后误报「已是最新」）；其余同 0.1.9（弹幕平滑度/独立叠层/异步预渲染、2GB 缓存与 `.part` 预算、更新安装链路加固、返回保活、空源失败）。
 - 兼容版 v0.1.10（versionCode 11）：0.1.9 的检查更新修复版（同上两阶段竞速）+ 0.1.9 全部低配适配修复（Hisi AAC 硬解卡死改软解优先、慢时钟看门狗、UI 密度归一化、首页 TAB 居中、弹幕帧循环停摆修复、撤销自动调音量）。
 - 高配版 v0.1.9（versionCode 10）：弹幕平滑度与性能——关闭 Media3 自动帧率匹配回到 60Hz 合成、播放页弹幕独立 SurfaceView 叠层（净开销 ~17%→~7% 单核、gfxinfo 0 帧）、vsync 对齐 + 平滑 60fps 档/滞回降 30fps + 弹幕带裁剪 Surface、弹幕位图异步预渲染（按预算自适应）、去点赞尾缀/位图按文本复用/关采样过滤/满轨不丢/透明度零重建/LOW 位图预算 5MB（TCL 实测 60.6fps、0 jank、p95 5ms）；媒体缓存上限 2GB、`.part` 半成品计入缓存预算（超预算先清旧 `.part` 再 S3-FIFO）；更新检查三源并发竞速（修复卡「正在检查…」70s+）与安装链路加固（PackageInstaller 回调 Activity 中转/授权返回自动续装/取消复位/分阶段日志）；空播放源失败提示；追更列表滚动 + 找剧浏览态返回保活。
