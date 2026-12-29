@@ -2,12 +2,12 @@
   "schema": 1,
   "variant": "compat",
   "package_name": "rocks.aston.hongguo.native.compat",
-  "version_code": 18,
-  "version_name": "0.1.17",
+  "version_code": 22,
+  "version_name": "0.1.21",
   "min_sdk": 21,
-  "size": 3228942,
-  "sha256": "52d3ce86a0001c473d5082ebf679f917faf4d40fdedd6d5a34b4f4156cfbb18f",
-  "download_url": "https://cdn.jsdelivr.net/gh/qqw5102433/hongguo-tv-releases@main/compat/hongguo-tv-compat-0.1.17.apk",
-  "release_notes": "# 红果短剧 TV · 原生重构兼容版 v0.1.17\n\n> 作者：Mr.Zheng　｜　包名：`rocks.aston.hongguo.native.compat`　｜　minSdk 21（Android 5.0+）　｜　targetSdk 35　｜　versionCode 18\n\n本版修复更新模块状态恢复 bug（与高配版 0.1.15 同源）：应用启动恢复上次检查/下载缓存时，未校验缓存清单版本必须高于当前已安装版本——覆盖安装新版后，旧 prefs 清单与 `cacheDir/app-updates/` 里的旧 APK 会被当成「可安装」。康佳 0.1.15→0.1.16 真机实测更新成功后，设置页仍显示「可安装 v0.1.16」，即此问题。现仅当 `versionCode > BuildConfig.VERSION_CODE` 才恢复，否则清掉过期清单与旧包。\n\n## 下载\n\n| 版本 | 文件 | 包名 | minSdk | 状态 |\n|---|---|---|---|---|\n| 兼容版（View + RecyclerView） | `hongguo-tv-compat-0.1.17.apk` | `rocks.aston.hongguo.native.compat` | 21 | 本版本 |\n| 高配版（Compose for TV） | `hongguo-tv-high-0.1.15.apk` | `rocks.aston.hongguo.native` | 23 | 独立通道（同步 0.1.15） |\n\n校验文件：`SHA256SUMS.txt`（与 `compat/update.json` 中 `sha256` 一致）。\n\n## 本版更新（相对 v0.1.16）\n\n- **更新缓存恢复校验版本**（`CompatAppUpdater` init）：`manifest_json` 仅在 `variant`/`packageName` 匹配且 `versionCode > BuildConfig.VERSION_CODE` 时恢复；否则删除 prefs 清单与 `cacheDir/app-updates/update.apk`、`update.part`——修复覆盖安装后仍提示「可安装旧版」（如 0.1.16 上误报可安装 v0.1.16、0.1.15 上误报可安装 v0.1.14）。\n\n## 已验证的更新链路（0.1.15 → 0.1.16，康佳 Android 5.1.1）\n\n- 检查更新（两阶段竞速）发现 v0.1.16（versionCode 17）→ jsDelivr 镜像下载 3,228,816B → 大小/SHA-256/签名校验通过 → API 22 走 `file://`：复制到 `/storage/emulated/0/Android/data/rocks.aston.hongguo.native.compat/files/update/hongguo-tv-update-17.apk` → 康佳系统安装器「开始安装 / 继续安装」→「红果短剧 兼容版已成功安装！」→ `versionCode=17 versionName=0.1.16`，数据保留。\n",
-  "published_at": "2026-12-25T09:28:06Z"
+  "size": 3243519,
+  "sha256": "4802fdd4eb8fb960b93894f30b4c1ef218c2d3f32e0d7706ccc0d8edc59fbb7e",
+  "download_url": "https://cdn.jsdelivr.net/gh/qqw5102433/hongguo-tv-releases@main/compat/hongguo-tv-compat-0.1.21.apk",
+  "release_notes": "# 兼容版 v0.1.21（versionCode 22，与高配版统一版号）\n\n- 包名：`rocks.aston.hongguo.native.compat`；源码 tag：`compat-v0.1.21`\n- 核心变更\n  1. 首页预览 ↔ 全屏衔接：与高配同步（未播完续播 / 播完进全屏播第 2 集 / 退出全屏恢复封面+蒙层且无残帧 / 再次进全屏仍播第 2 集 / 重播回第 1 集）。\n  2. 首页全屏 HUD 补齐：全屏顶栏「← 返回 + 已连接」、无频道 TAB；全屏计数改「当前集/总集数」；5s 空闲整组隐藏（文案/右侧栏/计数/顶栏/控制条）；返回退出恢复预览。\n  3. 与高配统一：顶栏/已连接/右上计数 22sp/右侧圆钮数字行盒/进度条与底部控制条（44+12+44，时间列 96dp）/信息块/人气胶囊/四处位置字号；全站黑体；品牌粉 #F35D7B。\n  4. 焦点环语义与图标文案统一：下划线 Tab（追更/新剧/排行榜分类）改为外扩 3dp 焦点白环并恢复高配间距与位置（排行榜分类 Tab 修正原 10~14px 偏低）；图标路径/圆头圆角与高配同一套；收藏「已加入收藏」等文案对齐高配。\n  5. 全页面排版细节：打赏页禁止获焦自动滚动、列表头部胶囊按 FocusChip 规格、历史/收藏说明与筛选胶囊配色、追更/新剧 Tab 与海报网格、侧栏底部内距、设置页顶距。\n  6. 真机测试方案：新增 `docs/real-device-test-plan.md`（高配/兼容共用）。\n- 验证：雷电模拟器 9（1920×1080 / Android 9）全流程回归；无 FATAL/OOM。\n",
+  "published_at": "2026-12-29T19:17:43Z"
 }

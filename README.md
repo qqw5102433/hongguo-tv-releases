@@ -9,8 +9,8 @@
 
 | 通道 | variant | 包名 | minSdk | 更新清单 | 状态 |
 |---|---|---|---|---|---|
-| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.15** |
-| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.17** |
+| 高配版（Compose for TV） | `high` | `rocks.aston.hongguo.native` | 23 | [`high/update.json`](high/update.json) | 已上线 **v0.1.21** |
+| 兼容版（View + RecyclerView） | `compat` | `rocks.aston.hongguo.native.compat` | 21 | [`compat/update.json`](compat/update.json) | 已上线 **v0.1.21** |
 
 两个通道包名、清单、APK 互相独立，可同机共存。应用内「设置 → 版本更新」按 `BuildConfig.VARIANT_ID`（`high` / `compat`）读取对应清单并校验包名/签名，不会串包。
 
@@ -18,8 +18,8 @@
 
 最新版见仓库右侧 Releases：
 
-- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.15/hongguo-tv-high-0.1.15.apk`
-- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.17/hongguo-tv-compat-0.1.17.apk`
+- 高配版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/v0.1.21/hongguo-tv-high-0.1.21.apk`
+- 兼容版 APK：`https://github.com/qqw5102433/hongguo-tv-releases/releases/download/compat-v0.1.21/hongguo-tv-compat-0.1.21.apk`
 
 安装前请校验 SHA-256（同时见 Release 内的 `SHA256SUMS.txt` 与 `high/update.json`、`compat/update.json`）。
 
@@ -87,14 +87,20 @@ APK 不直接提交到 git 工作树，而是作为 GitHub Release 附件上传�
 4. 更新 `compat/update.json`（字段同上）。
 5. 真机验证「设置 → 版本更新 → 检查更新 → 下载 → 校验 → 安装」。
 
-## 当前版本：高配版 v0.1.15 / 兼容版 v0.1.17
+## 当前版本：高配版 v0.1.21 / 兼容版 v0.1.21
 
-- 高配版 v0.1.15（versionCode 16）/ 兼容版 v0.1.17（versionCode 18）：修复更新缓存恢复未校验版本——覆盖安装新版后旧 prefs 清单与 cacheDir 旧包被误当成「可安装」，设置页出现「当前版本 x 却提示可安装旧版」；现仅当缓存清单 `versionCode > 当前版本` 才恢复，否则清理过期清单与旧包。
-- 兼容版 0.1.15→0.1.16 更新链路已康佳 Android 5.1.1 真机实测通过（检查→jsDelivr 下载→校验→file:// 系统安装器「开始安装/继续安装」→ 已成功安装 → 0.1.16）。
+- 统一版号 0.1.21（versionCode 22）：高配版与兼容版同版本号同步发布（源码 tag：`v0.1.21` / `compat-v0.1.21`）。
+- 首页预览 ↔ 全屏衔接：预览第 1 集未播完进入全屏继续当前进度；预览第 1 集已播完进入全屏直接播第 2 集；全屏看第 2 集及以后退出恢复「第 1 集已播完」封面+两按钮；再次进全屏仍直接播第 2 集；单集剧回退重播。
+- 丝滑切集（高配）：双层快照上下推屏（手动下一集上滑、上一集反向、自动下一集仅上滑），300ms；抓帧 ≤400px 切完即回收、不静音；修复开弹幕黑屏（SurfaceView + PixelCopy）；自动切集发声门控（首帧后恢复声）；首页弹幕仅全屏态加载。
+- HUD 与交互统一：首页焦点在播放器区按菜单键进全屏（仅此一处）；播放页 HUD 与首页统一（右上计数 22sp/15sp、互动三键圆钮、人气胶囊、简介 4 行、时间列 96dp、底部控制条 44+12+44）；全屏/退出全屏焦点保持在全屏键；兼容首页全屏 HUD 补齐（返回/已连接/真实集号/空闲隐藏）。
+- 像素级排版与图标文案统一：四处计数/互动条/进度条/顶栏/已连接位置字号一致；全站黑体；图标路径与圆头圆角统一（点赞/评论/链接/暂停/选集/清晰度/弹幕/诊断/小窗/扫码）；下划线 Tab 外扩焦点环与排行榜分类位置修正；品牌粉统一 #F35D7B；文案（「已加入收藏」等）对齐。
+- 全页面细节：打赏页禁获焦自动滚动、列表头部胶囊规格、历史/收藏说明与筛选胶囊配色、追更/新剧/排行 Tab 与海报网格、侧栏底部内距、设置页顶距、首页收藏/关注提示文案。
+- 真机测试方案：新增 `docs/real-device-test-plan.md`（高配/兼容共用）。
 
 ## 历史版本
 
-### 历史
+- 高配版 v0.1.15（versionCode 16）/ 兼容版 v0.1.17（versionCode 18）：修复更新缓存恢复未校验版本——覆盖安装新版后旧 prefs 清单与 cacheDir 旧包被误当成「可安装」，设置页出现「当前版本 x 却提示可安装旧版」；现仅当缓存清单 `versionCode > 当前版本` 才恢复，否则清理过期清单与旧包。
+- 兼容版 0.1.15→0.1.16 更新链路已康佳 Android 5.1.1 真机实测通过（检查→jsDelivr 下载→校验→file:// 系统安装器「开始安装/继续安装」→ 已成功安装 → 0.1.16）。
 
 - v0.1.12（versionCode 13）：与 0.1.11 内容相同，仅版本号 +1，用于更新模块「0.1.11 → 0.1.12」真实链路验证（0.1.11 = 安装链路加固第二版：println 阶段日志 + API<24 禁用 content:// 回退）。
 - 高配版 v0.1.11（versionCode 12）：更新安装链路加固第二版——release 阶段日志同步 println（logcat `System.out` 可见 status/confirm/start ok|failed/notify）、`PENDING_USER_ACTION` 的 confirm 启动失败与非取消失败在 Android 6.0 及以下不再回退 `content://` 系统安装器（5.1 报 `Unsupported scheme content` 黑屏盖住确认页），改为回报状态复位提示可重试；0.1.10 已含检查更新两阶段竞速（api/raw 优先、CDN 兜底）与 0.1.9 全部内容。
